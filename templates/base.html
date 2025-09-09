@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SCHOOL</div>
+    <nav class="menu">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('home') }}">Home</a>
+        <div class="dropdown">
+          <button class="dropbtn">Cadastros ▾</button>
+          <div class="dropdown-content">
+            <a href="{{ url_for('users_bp.list_users') }}">Usuários</a>
+          </div>
+        </div>
+        <a class="right" href="{{ url_for('auth_bp.logout') }}">Sair</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    {% include "_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <small>School</small>
+  </footer>
+</body>
+</html>

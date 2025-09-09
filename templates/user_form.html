@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card narrow">
+    <h2>{{ "Novo Usuário" if mode=="create" else "Editar Usuário" }}</h2>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <label>Tipo
+        {{ form.role(class="input") }}
+      </label>
+
+      <label>E-mail
+        {{ form.email(class="input") }}
+      </label>
+
+      <label>Senha (6 dígitos){% if mode=="edit" %} <small>(deixe vazio para manter)</small>{% endif %}
+        {{ form.password(class="input") }}
+      </label>
+
+      <div class="form-actions">
+        <a class="btn" href="{{ url_for('users_bp.list_users') }}">Cancelar</a>
+        {{ form.submit(class="btn primary") }}
+      </div>
+    </form>
+  </div>
+{% endblock %}

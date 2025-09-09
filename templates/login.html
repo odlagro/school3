@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h2>Entrar</h2>
+  <form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    <label>E-mail
+      {{ form.email(class="input") }}
+    </label>
+    <label>Senha (6 dígitos)
+      {{ form.password(class="input") }}
+    </label>
+    {{ form.submit(class="btn primary") }}
+  </form>
+  <p class="hint">Use o e-mail e a senha de 6 dígitos fornecidos pela Direção.</p>
+</div>
+{% endblock %}

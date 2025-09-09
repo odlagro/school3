@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="actions">
+    <a class="btn primary" href="{{ url_for('users_bp.create_user') }}">+ Novo Usuário</a>
+  </div>
+
+  <div class="card">
+    <h2>Usuários</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>E-mail</th>
+          <th>Criado em</th>
+          <th style="width: 160px;">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.role }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.created_at.strftime("%d/%m/%Y %H:%M") if u.created_at else "-" }}</td>
+            <td>
+              <a class="btn" href="{{ url_for('users_bp.edit_user', user_id=u.id) }}">Editar</a>
+              <form method="POST" action="{{ url_for('users_bp.delete_user', user_id=u.id) }}" style="display:inline" onsubmit="return confirm('Excluir este usuário?');">
+                {{ csrf_token() }}
+                <button class="btn danger" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">Nenhum usuário cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
